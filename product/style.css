@@ -1,0 +1,714 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a0f0a;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100vh;
+        }
+
+        .hero-section {
+            background-image: url('https://thecookiedoughdiaries.com/wp-content/uploads/2024/06/HERO-triple-chocolate-brownies-5-FEATURED-500x500.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 60px;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(70, 40, 30, 0.4), rgba(90, 50, 35, 0.4));
+            z-index: 1;
+        }
+        
+        .hero-section > * { position: relative; z-index: 2; }
+
+        .premium-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #3d2817;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 11px;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+            animation: badgeGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeGlow {
+            0%, 100% { 
+                box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+                transform: scale(1) rotate(0deg);
+            }
+            50% { 
+                box-shadow: 0 8px 30px rgba(255, 215, 0, 0.8);
+                transform: scale(1.05) rotate(2deg);
+            }
+        }
+
+        .hero-title {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 52px;
+            font-weight: 900;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 3px;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 255, 255, 0.2);
+            animation: titleFloat 4s ease-in-out infinite;
+            width: 90%;
+            background: linear-gradient(45deg, #fff, #ffe6cc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { 
+                transform: translateX(-50%) translateY(0) scale(1) rotateX(0deg);
+                text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
+            }
+            50% { 
+                transform: translateX(-50%) translateY(-15px) scale(1.03) rotateX(5deg);
+                text-shadow: 0 12px 40px rgba(0, 0, 0, 1);
+            }
+        }
+
+        .content-section {
+            background: linear-gradient(135deg, #faf7f4 0%, #f5f0eb 50%, #f0e9e1 100%);
+            padding: 60px 80px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .content-section::-webkit-scrollbar { width: 10px; }
+        .content-section::-webkit-scrollbar-track { background: #ebe5dd; }
+        .content-section::-webkit-scrollbar-thumb { background: #c17a5c; border-radius: 5px; }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            animation: slideInLeft 1s ease;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px) rotate(-10deg); }
+            to { opacity: 1; transform: translateX(0) rotate(0deg); }
+        }
+
+        .brand-text {
+            font-size: 20px;
+            font-style: italic;
+            color: #6B4423;
+            font-weight: 600;
+            font-family: 'Merriweather', serif;
+            animation: textWave 3s ease-in-out infinite;
+        }
+
+        @keyframes textWave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .product-title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2c1810;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            animation: fadeInScale 1s ease;
+            text-shadow: 2px 2px 4px rgba(193, 122, 92, 0.2);
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8) rotateY(-20deg); }
+            to { opacity: 1; transform: scale(1) rotateY(0deg); }
+        }
+
+        .product-subtitle {
+            font-size: 18px;
+            color: #8B5A3C;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-family: 'Merriweather', serif;
+            animation: slideInRight 1s ease 0.2s backwards;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            animation: bounceIn 1s ease 0.3s backwards;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 24px;
+            letter-spacing: 4px;
+            animation: starShine 2s ease-in-out infinite;
+        }
+
+        @keyframes starShine {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.7; transform: scale(1.15) rotate(5deg); }
+        }
+
+        .rating-text { 
+            color: #666; 
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 40px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c1810;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+            animation: slideInLeft 1s ease;
+        }
+
+        .ingredients-section { 
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.5s backwards;
+        }
+
+        .ingredients-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .ingredient-tag {
+            background: linear-gradient(135deg, #fff5eb, #ffe8d1);
+            color: #6B4423;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border: 2px solid #f4d9b8;
+            transition: all 0.3s;
+            animation: popIn 0.6s ease backwards;
+        }
+
+        .ingredient-tag:nth-child(1) { animation-delay: 0.6s; }
+        .ingredient-tag:nth-child(2) { animation-delay: 0.7s; }
+        .ingredient-tag:nth-child(3) { animation-delay: 0.8s; }
+        .ingredient-tag:nth-child(4) { animation-delay: 0.9s; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+            60% { transform: scale(1.2) rotate(10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .ingredient-tag:hover {
+            transform: translateY(-8px) rotate(5deg) scale(1.1);
+            box-shadow: 0 12px 25px rgba(107, 68, 35, 0.3);
+            border-color: #c17a5c;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.7s backwards;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #fff8f0, #ffeedd);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #f4d9b8;
+            transition: all 0.4s;
+            cursor: pointer;
+            animation: flipIn 0.8s ease backwards;
+        }
+
+        .feature-box:nth-child(1) { animation-delay: 0.8s; }
+        .feature-box:nth-child(2) { animation-delay: 0.9s; }
+        .feature-box:nth-child(3) { animation-delay: 1s; }
+        .feature-box:nth-child(4) { animation-delay: 1.1s; }
+        .feature-box:nth-child(5) { animation-delay: 1.2s; }
+        .feature-box:nth-child(6) { animation-delay: 1.3s; }
+
+        @keyframes flipIn {
+            from { opacity: 0; transform: perspective(400px) rotateY(90deg); }
+            to { opacity: 1; transform: perspective(400px) rotateY(0deg); }
+        }
+
+        .feature-box:hover {
+            transform: translateY(-12px) scale(1.05) rotateZ(3deg);
+            box-shadow: 0 20px 50px rgba(193, 122, 92, 0.5);
+            border-color: #c17a5c;
+        }
+
+        .feature-icon { 
+            font-size: 36px; 
+            margin-bottom: 10px;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .feature-text { 
+            font-size: 14px; 
+            font-weight: 600; 
+            color: #6B4423;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nutrition-info {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff 0%, #fef9f5 100%);
+            border-radius: 20px;
+            border: 2px solid #f4d9b8;
+            box-shadow: 0 5px 20px rgba(193, 122, 92, 0.15);
+            animation: fadeInUp 1s ease 1.4s backwards;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .nutrition-item {
+            text-align: center;
+            padding: 20px;
+            background: #fefbf8;
+            border-radius: 15px;
+            border: 2px solid #f9e6d6;
+            transition: all 0.3s;
+            animation: zoomIn 0.6s ease backwards;
+        }
+
+        .nutrition-item:nth-child(1) { animation-delay: 1.5s; }
+        .nutrition-item:nth-child(2) { animation-delay: 1.6s; }
+        .nutrition-item:nth-child(3) { animation-delay: 1.7s; }
+        .nutrition-item:nth-child(4) { animation-delay: 1.8s; }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.5) rotate(-45deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .nutrition-item:hover {
+            transform: scale(1.15) rotateY(10deg);
+            box-shadow: 0 15px 35px rgba(193, 122, 92, 0.25);
+            border-color: #c17a5c;
+        }
+
+        .nutrition-value {
+            display: block;
+            font-size: 26px;
+            font-weight: bold;
+            color: #6B4423;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nutrition-label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .price-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff9f0, #ffe8d1);
+            border-radius: 25px;
+            border: 3px solid #f4d9b8;
+            box-shadow: 0 10px 35px rgba(193, 122, 92, 0.2);
+            animation: slideInScale 1s ease 1.9s backwards;
+        }
+
+        @keyframes slideInScale {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .price-label {
+            font-size: 16px;
+            color: #6B4423;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .price {
+            font-size: 52px;
+            font-weight: bold;
+            color: #6B4423;
+            font-family: 'Playfair Display', serif;
+            animation: priceGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes priceGlow {
+            0%, 100% { 
+                text-shadow: 0 0 10px rgba(107, 68, 35, 0.3);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 25px rgba(107, 68, 35, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .price-currency {
+            font-size: 30px;
+            vertical-align: super;
+        }
+
+        .original-price {
+            font-size: 18px;
+            color: #999;
+            text-decoration: line-through;
+            margin-top: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .discount-badge {
+            background: linear-gradient(135deg, #FF6B6B, #ee5a52);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            animation: discountPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes discountPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.15) rotate(5deg); }
+        }
+
+        .quantity-size-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 2s backwards;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            border: 2px solid #f4d9b8;
+        }
+
+        .qty-btn {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #6B4423;
+            background: white;
+            color: #6B4423;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .qty-btn:hover {
+            background: #6B4423;
+            color: white;
+            transform: scale(1.2) rotate(180deg);
+        }
+
+        .qty-btn:active {
+            animation: buttonPress 0.3s ease;
+        }
+
+        @keyframes buttonPress {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.9); }
+        }
+
+        .qty-display {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c1810;
+            min-width: 50px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .size-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .size-btn {
+            background: white;
+            border: 3px solid #e8dcc8;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .size-btn:hover {
+            border-color: #6B4423;
+            transform: translateY(-10px) scale(1.05) rotateZ(-2deg);
+            box-shadow: 0 15px 40px rgba(107, 68, 35, 0.3);
+        }
+
+        .size-btn.active {
+            background: linear-gradient(135deg, #6B4423, #4A2C1A);
+            border-color: #6B4423;
+            color: white;
+            animation: sizeSelected 0.5s ease;
+        }
+
+        @keyframes sizeSelected {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15) rotate(5deg); }
+        }
+
+        .size-name { font-size: 16px; font-weight: 700; }
+        .size-weight { font-size: 14px; opacity: 0.85; }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(135deg, #c17a5c, #a0583c, #7d4428);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 15px 45px rgba(193, 122, 92, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 30px;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .add-to-cart-btn:hover::before {
+            width: 500px;
+            height: 500px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 30px 80px rgba(193, 122, 92, 0.8);
+            animation: buttonShake 0.5s ease;
+        }
+
+        @keyframes buttonShake {
+            0%, 100% { transform: translateY(-10px) scale(1.03) rotateZ(0deg); }
+            25% { transform: translateY(-10px) scale(1.03) rotateZ(-2deg); }
+            75% { transform: translateY(-10px) scale(1.03) rotateZ(2deg); }
+        }
+
+        .success-message {
+            padding: 20px;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            display: none;
+            border: 3px solid #b1dfbb;
+            margin-bottom: 30px;
+        }
+
+        .success-message.show { 
+            display: block;
+            animation: successSlide 0.6s ease;
+        }
+
+        @keyframes successSlide {
+            0% { opacity: 0; transform: translateX(-100px) rotate(-10deg) scale(0.8); }
+            60% { transform: translateX(20px) rotate(5deg) scale(1.1); }
+            100% { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+        }
+
+        .info-section {
+            display: grid;
+            gap: 15px;
+            animation: fadeInUp 1s ease 2.2s backwards;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            background: linear-gradient(135deg, #fff, #fef9f5);
+            border-radius: 15px;
+            border-left: 5px solid #6B4423;
+            transition: all 0.3s;
+            animation: slideInLeft 0.6s ease backwards;
+        }
+
+        .info-item:nth-child(1) { animation-delay: 2.3s; }
+        .info-item:nth-child(2) { animation-delay: 2.4s; }
+        .info-item:nth-child(3) { animation-delay: 2.5s; }
+
+        .info-item:hover {
+            transform: translateX(15px) scale(1.02) rotateZ(1deg);
+            box-shadow: 0 10px 30px rgba(193, 122, 92, 0.2);
+            border-left-width: 8px;
+        }
+
+        .info-icon { 
+            font-size: 24px;
+            animation: iconRotate 4s ease-in-out infinite;
+        }
+
+        @keyframes iconRotate {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(360deg) scale(1.2); }
+        }
+
+        .info-text { 
+            font-size: 15px; 
+            color: #555; 
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        @media (max-width: 1200px) {
+            .main-layout { grid-template-columns: 1fr; height: auto; }
+            .hero-section { min-height: 60vh; }
+            .hero-title { font-size: 52px; bottom: 35px; }
+            .content-section { height: auto; padding: 50px 60px; }
+        }
+
+        @media (max-width: 768px) {
+            body { overflow-y: auto; height: auto; }
+            .hero-section { min-height: 50vh; padding: 30px; }
+            .premium-badge { 
+                top: 15px; 
+                left: 15px; 
+                padding: 6px 15px;
+                font-size: 10px;
+            }
+            .hero-title { 
+                font-size: 36px;
+                bottom: 30px;
+            }
+            .content-section { padding: 40px 30px; }
+            .product-title { font-size: 36px; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .nutrition-grid { grid-template-columns: repeat(2, 1fr); }
+            .quantity-size-row { grid-template-columns: 1fr; }
+            .price-section { flex-direction: column; gap: 20px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section { min-height: 40vh; padding: 20px; }
+            .premium-badge {
+                top: 10px;
+                left: 10px;
+                padding: 5px 12px;
+                font-size: 9px;
+            }
+            .hero-title { 
+                font-size: 28px;
+                bottom: 20px;
+                letter-spacing: 2px;
+            }
+            .content-section { padding: 30px 20px; }
+            .product-title { font-size: 28px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .size-options { grid-template-columns: 1fr; }
+            .price { font-size: 42px; }
+        }

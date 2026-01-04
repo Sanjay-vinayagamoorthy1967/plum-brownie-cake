@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plum Brownie Cake - Premium Dessert</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;700&family=Merriweather:ital@1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-layout">
+        <div class="hero-section">
+            <div class="premium-badge">⭐ PREMIUM QUALITY</div>
+            <h1 class="hero-title">Plum Brownie Cake</h1>
+        </div>
+
+        <div class="content-section">
+            <div class="brand-header">
+                <span style="font-size: 28px;">🍫</span>
+                <span class="brand-text">Fresh Chocolate Experience</span>
+            </div>
+
+            <h2 class="product-title">Plum Brownie Cake</h2>
+            <p class="product-subtitle">A decadent chocolate experience with fresh plums</p>
+
+            <div class="rating-section">
+                <div class="stars">★★★★★</div>
+                <span class="rating-text">(4.9 / 500+ reviews)</span>
+            </div>
+
+            <p class="description">
+                Indulge in our rich, fudgy Plum Brownie Cake - a decadent treat that combines 
+                the intense chocolatey goodness of a classic brownie with the subtle sweetness 
+                of fresh plums. Each bite delivers a perfect balance of moist texture and 
+                fruity notes that will satisfy your dessert cravings.
+            </p>
+
+            <div class="ingredients-section">
+                <h3 class="section-label">Key Ingredients</h3>
+                <div class="ingredients-list">
+                    <span class="ingredient-tag">Belgian Chocolate</span>
+                    <span class="ingredient-tag">Fresh Plums</span>
+                    <span class="ingredient-tag">Organic Butter</span>
+                    <span class="ingredient-tag">Pure Vanilla</span>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🍫</div>
+                    <div class="feature-text">Premium Cocoa</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🍑</div>
+                    <div class="feature-text">Fresh Plums</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-text">Handcrafted</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🌿</div>
+                    <div class="feature-text">All Natural</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-text">Freshly Baked</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💝</div>
+                    <div class="feature-text">Gift Ready</div>
+                </div>
+            </div>
+
+            <div class="nutrition-info">
+                <h3 class="section-label">Nutrition (per serving)</h3>
+                <div class="nutrition-grid">
+                    <div class="nutrition-item">
+                        <span class="nutrition-value">320</span>
+                        <span class="nutrition-label">Calories</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-value">42g</span>
+                        <span class="nutrition-label">Carbs</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-value">18g</span>
+                        <span class="nutrition-label">Fat</span>
+                    </div>
+                    <div class="nutrition-item">
+                        <span class="nutrition-value">5g</span>
+                        <span class="nutrition-label">Protein</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-section">
+                <div>
+                    <div class="price-label">Special Price</div>
+                    <div class="price">
+                        <span class="price-currency">₹</span><span id="currentPrice">99</span>
+                    </div>
+                    <div class="original-price" id="originalPrice">₹149</div>
+                </div>
+                <div class="discount-badge">33% OFF</div>
+            </div>
+
+            <div class="quantity-size-row">
+                <div>
+                    <h3 class="section-label">Quantity</h3>
+                    <div class="quantity-selector">
+                        <button class="qty-btn" onclick="decreaseQty()">−</button>
+                        <span class="qty-display" id="quantity">1</span>
+                        <button class="qty-btn" onclick="increaseQty()">+</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="section-label">Select Size</h3>
+                    <div class="size-options">
+                        <button class="size-btn active" onclick="selectSize(this, 'small')">
+                            <span class="size-name">Small</span>
+                            <span class="size-weight">250g</span>
+                        </button>
+                        <button class="size-btn" onclick="selectSize(this, 'medium')">
+                            <span class="size-name">Medium</span>
+                            <span class="size-weight">500g</span>
+                        </button>
+                        <button class="size-btn" onclick="selectSize(this, 'large')">
+                            <span class="size-name">Large</span>
+                            <span class="size-weight">1kg</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="add-to-cart-btn" onclick="addToCart()">
+                🛒 Add to Cart
+            </button>
+
+            <div class="success-message" id="successMsg">
+                ✓ Added to cart successfully! Enjoy your Plum Brownie Cake!
+            </div>
+
+            <div class="info-section">
+                <div class="info-item">
+                    <span class="info-icon">🚚</span>
+                    <span class="info-text">Free delivery on orders above ₹500</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">❄️</span>
+                    <span class="info-text">Keep refrigerated for freshness</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">⏰</span>
+                    <span class="info-text">Best consumed within 3 days</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>
